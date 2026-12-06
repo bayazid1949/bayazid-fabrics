@@ -205,14 +205,14 @@
                 <!-- أزرار التحكم والسلة -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <!-- زر لوحة تحكم المالك -->
-                    <button onclick="openOwnerAuth()" 
+                    <button type="button" onclick="openOwnerAuth()" 
                         class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-sand hover:bg-beige border border-taupe/40 text-espresso text-xs sm:text-sm font-medium transition-all shadow-2xs">
                         <i class="fa-solid fa-lock text-gold" id="ownerLockIcon"></i>
                         <span class="hidden sm:inline" id="ownerBtnText">إدارة المتجر</span>
                     </button>
 
                     <!-- زر السلة -->
-                    <button onclick="toggleCart(true)" 
+                    <button type="button" onclick="toggleCart(true)" 
                         class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso hover:bg-espresso/90 text-cream text-sm font-medium transition-all shadow-md">
                         <i class="fa-solid fa-bag-shopping text-gold"></i>
                         <span class="hidden sm:inline">السلة</span>
@@ -296,7 +296,7 @@
             <i class="fa-solid fa-layer-group text-4xl text-taupe mb-3"></i>
             <h4 class="text-lg font-bold text-espresso">لا توجد أقمشة مطابقة لبحثك</h4>
             <p class="text-sm text-espressoLight mt-1">جربي البحث بكلمة أخرى أو تصفحي جميع الأقسام</p>
-            <button onclick="filterCategory('الكل'); document.getElementById('searchInput').value='';" 
+            <button type="button" onclick="filterCategory('الكل'); document.getElementById('searchInput').value='';" 
                 class="mt-4 px-6 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-goldDark transition-colors">
                 عرض جميع الأقمشة
             </button>
@@ -316,7 +316,7 @@
                     <span class="text-taupe">•</span>
                     <a href="#productsGrid" onclick="filterCategory('أقمشة سهرات وفساتين')" class="text-xs text-espresso hover:text-goldDark font-medium">طابق السهرات</a>
                     <span class="text-taupe">•</span>
-                    <button onclick="openOwnerAuth()" class="text-xs text-espressoLight hover:text-espresso underline">دخول المالك</button>
+                    <button type="button" onclick="openOwnerAuth()" class="text-xs text-espressoLight hover:text-espresso underline">دخول المالك</button>
                 </div>
             </div>
             <div class="border-t border-beige/80 mt-6 pt-6 text-center text-xs text-espressoLight">
@@ -330,7 +330,7 @@
     <!-- ===================================================================== -->
     <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/60 backdrop-blur-sm p-3 sm:p-6">
         <div class="bg-cream border border-beige rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
-            <button onclick="closeProductModal()" 
+            <button type="button" onclick="closeProductModal()" 
                 class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md flex items-center justify-center transition-all">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
@@ -409,7 +409,7 @@
                     </div>
 
                     <div class="pt-4 border-t border-beige">
-                        <button id="modalAddToCartBtn" onclick="addCurrentModalToCart()" 
+                        <button type="button" id="modalAddToCartBtn" onclick="addCurrentModalToCart()" 
                             class="w-full py-3.5 px-6 rounded-2xl bg-espresso hover:bg-goldDark text-cream font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3">
                             <i class="fa-solid fa-bag-shopping"></i>
                             <span>أضف إلى سلة المشتريات</span>
@@ -432,7 +432,7 @@
                     <i class="fa-solid fa-bag-shopping text-gold text-xl"></i>
                     <h3 class="font-bold text-lg text-espresso">سلة مشترياتك</h3>
                 </div>
-                <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white hover:bg-beige text-espresso flex items-center justify-center transition-colors">
+                <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white hover:bg-beige text-espresso flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -455,7 +455,7 @@
                         class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-beige text-sm text-espresso focus:outline-none focus:border-gold">
                 </div>
 
-                <button onclick="sendOrderViaWhatsApp()" 
+                <button type="button" onclick="sendOrderViaWhatsApp()" 
                     class="w-full py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
                     <i class="fa-brands fa-whatsapp text-xl"></i>
                     <span>إتمام الطلب عبر واتساب</span>
@@ -488,10 +488,10 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-sand hover:bg-beige text-espresso text-sm font-medium transition-colors">
+                <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-sand hover:bg-beige text-espresso text-sm font-medium transition-colors">
                     إلغاء
                 </button>
-                <button onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-espresso hover:bg-goldDark text-cream text-sm font-bold transition-colors">
+                <button type="button" onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-espresso hover:bg-goldDark text-cream text-sm font-bold transition-colors">
                     دخول
                 </button>
             </div>
@@ -516,10 +516,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="logoutOwner()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-sand transition-colors">
+                    <button type="button" onclick="logoutOwner()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-sand transition-colors">
                         قفل
                     </button>
-                    <button onclick="closeOwnerDashboard()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <button type="button" onclick="closeOwnerDashboard()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -540,7 +540,7 @@
                                 كل تعديل تعمليه يُحفظ فوراً ويظهر لجميع الزبائن بدون أي رفع. هذا الزر فقط لتنزيل نسخة احتياطية من الموقع <strong>index.html</strong>. اضغطي على الزر لتنزيل ملف <strong>index.html</strong> مدمجاً بداخله كل صوركِ وأسعاركِ الجديدة، ثم اسحبيه إلى موقعكِ في <strong>Netlify</strong> ليظهر للجميع فوراً!
                             </p>
                         </div>
-                        <button onclick="exportUpdatedHtmlFile()" 
+                        <button type="button" onclick="exportUpdatedHtmlFile()" 
                             class="w-full lg:w-auto shrink-0 py-3.5 px-6 rounded-2xl bg-espresso hover:bg-goldDark text-cream font-bold text-sm shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2.5 cursor-pointer">
                             <i class="fa-solid fa-cloud-arrow-down text-gold text-lg"></i>
                             <span>حفظ وتنزيل نسخة الموقع المحدثة (index.html)</span>
@@ -560,7 +560,7 @@
                             <div class="flex gap-2">
                                 <input type="text" id="adminWhatsappInput" placeholder="962790000000" 
                                     class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-beige text-sm text-espresso focus:outline-none focus:border-gold" dir="ltr">
-                                <button onclick="saveStoreSettings()" class="px-4 py-2 rounded-xl bg-espresso hover:bg-goldDark text-cream text-xs sm:text-sm font-bold transition-colors shrink-0">
+                                <button type="button" onclick="saveStoreSettings()" class="px-4 py-2 rounded-xl bg-espresso hover:bg-goldDark text-cream text-xs sm:text-sm font-bold transition-colors shrink-0">
                                     حفظ الرقم
                                 </button>
                             </div>
@@ -580,7 +580,7 @@
                             <div class="flex gap-2">
                                 <input type="text" id="adminNewPinInput" maxlength="8" placeholder="أدخلي الرمز الجديد..." 
                                     class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-beige text-sm text-espresso focus:outline-none focus:border-gold" dir="ltr">
-                                <button onclick="changeOwnerPin()" class="px-4 py-2 rounded-xl bg-gold hover:bg-goldDark text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
+                                <button type="button" onclick="changeOwnerPin()" class="px-4 py-2 rounded-xl bg-gold hover:bg-goldDark text-white text-xs sm:text-sm font-bold transition-colors shrink-0">
                                     تحديث الرمز
                                 </button>
                             </div>
@@ -654,7 +654,7 @@
                             <i class="fa-solid fa-pen-to-square text-gold"></i>
                             <span>تعديل أسعار وتبديل صور الأقمشة الحالية</span>
                         </h4>
-                        <button onclick="resetToEmbeddedState()" class="text-xs text-red-600 hover:underline">
+                        <button type="button" onclick="resetToEmbeddedState()" class="text-xs text-red-600 hover:underline">
                             تجاهل التعديلات المؤقتة والرجوع للنسخة المنشورة
                         </button>
                     </div>
@@ -673,7 +673,7 @@
         </div>
     </div>
 
-<!-- ===================================================================== -->
+    <!-- ===================================================================== -->
     <!-- ربط Firebase: قاعدة بيانات مشتركة بين المالك وكل الزبائن -->
     <!-- ===================================================================== -->
     <script type="module">
@@ -681,7 +681,6 @@
         import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        // ====== الصقي إعدادات Firebase الخاصة بكِ هنا ======
         const firebaseConfig = {
             ownerEmail: "owner@bayazid-textile.com",
             apiKey: "AIzaSyBw9Oti905AK4N3rkeKpnySdcAbL0c_1qE",
@@ -689,7 +688,6 @@
             projectId: "bayazid-textile",
             appId: "1:882257963863:web:dc48e20c2d7e9054d5ac12"
         };
-        // ===================================================
 
         if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('PASTE')) {
             const app = initializeApp(firebaseConfig);
@@ -698,7 +696,7 @@
 
             const clean = (p) => {
                 const { _fallback, ...data } = p;
-                if (_fallback) data.image = '';   // لا نخزّن الصورة المولّدة تلقائياً
+                if (_fallback) data.image = '';
                 return data;
             };
 
@@ -736,9 +734,6 @@
             'أقمشة سهرات وفساتين'
         ];
 
-        // ==========================================
-        // 1. توليد خامات بصرية افتراضية أنيقة للأصناف التي لم تُرفع لها صورة بعد
-        // ==========================================
         function generateFallbackTexture(type) {
             const canvas = document.createElement('canvas');
             canvas.width = 500;
@@ -839,10 +834,6 @@
             return canvas.toDataURL('image/jpeg', 0.82);
         }
 
-        // ==========================================
-        // 2. ضغط الصور تلقائياً عند رفعها من الهاتف/الكمبيوتر
-        // لضمان أن ملف index.html المصدر يبقى سريعاً وخفيفاً مهما أضفتِ من صور
-        // ==========================================
         function compressUploadedImage(file, maxWidth = 800, quality = 0.80) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -878,9 +869,6 @@
             });
         }
 
-        // ==========================================
-        // 3. إدارة الحالة والتخزين
-        // ==========================================
         let storeState = {
             whatsappNumber: '962790000000',
             products: []
@@ -899,6 +887,15 @@
         let settingsLoaded = false;
         let firstSnapshotDone = false;
         let seeding = false;
+
+        // دالة حفظ السلة المفقودة التي تسببت بخلل زر الإضافة للسلة
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem('bayazid_cart_v2', JSON.stringify(cart));
+            } catch (e) {
+                console.error('Error saving cart:', e);
+            }
+        }
 
         function getEmbeddedState() {
             try {
@@ -933,7 +930,6 @@
             }
         }
 
-        // أول مرة فقط: ينسخ الأقمشة الموجودة في الملف إلى قاعدة البيانات
         async function maybeSeed() {
             if (!window.cloud || !isOwnerLoggedIn || seeding) return;
             if (!settingsLoaded || cloudProducts === null) return;
@@ -979,7 +975,6 @@
             if (window.cloud) {
                 document.getElementById('productsGrid').innerHTML =
                     '<p class="col-span-full text-center text-espressoLight py-16">جاري تحميل الأقمشة...</p>';
-                // إن تأخر الاتصال نعرض النسخة الأساسية حتى لا تبقى الصفحة فارغة
                 setTimeout(() => { if (!firstSnapshotDone) { firstSnapshotDone = true; renderProducts(); } }, 4000);
 
                 window.cloud.subscribeProducts(list => {
@@ -1004,17 +999,10 @@
             }
         }
 
-
-
-        // ==========================================
-        // 4. تصدير وتنزيل نسخة الموقع المحدثة (index.html)
-        // ==========================================
         function exportUpdatedHtmlFile() {
             try {
-                // نأخذ نسخة نظيفة من مستند HTML الحالي
                 const docClone = document.documentElement.cloneNode(true);
 
-                // إغلاق النوافذ المفتوحة في النسخة المصدرة حتى يفتح الموقع للزبائن بواجهته النظيفة
                 const modalsToHide = ['ownerDashboardModal', 'pinModal', 'productModal', 'cartDrawer'];
                 modalsToHide.forEach(id => {
                     const el = docClone.querySelector('#' + id);
@@ -1024,17 +1012,14 @@
                     }
                 });
 
-                // إعادة زر المالك في الهيدر لحالة القفل الافتراضية
                 const lockIcon = docClone.querySelector('#ownerLockIcon');
                 if (lockIcon) lockIcon.className = 'fa-solid fa-lock text-gold';
                 const btnText = docClone.querySelector('#ownerBtnText');
                 if (btnText) btnText.textContent = 'إدارة المتجر';
 
-                // تفريغ الشبكات الديناميكية حتى يعيد الجافاسكربت بناءها بنظافة عند الفتح
                 const gridEl = docClone.querySelector('#productsGrid');
                 if (gridEl) gridEl.innerHTML = '';
 
-                // حقن البيانات المحدثة (الصور الجديدة، الأسعار، الرمز السري، رقم الواتساب) داخل السكربت المدمج
                 const stateScript = docClone.querySelector('#embedded-store-state');
                 if (stateScript) {
                     stateScript.textContent = '\n' + JSON.stringify(storeState, null, 4) + '\n';
@@ -1059,16 +1044,13 @@
             }
         }
 
-        // ==========================================
-        // 5. عرض الأقسام والمنتجات
-        // ==========================================
         function renderCategories() {
             const container = document.getElementById('categoryTabs');
             container.innerHTML = CATEGORIES.map(cat => {
                 const isActive = activeCategory === cat;
                 const isEvening = cat === 'أقمشة سهرات وفساتين';
                 return `
-                    <button onclick="filterCategory('${cat}')" 
+                    <button type="button" onclick="filterCategory('${cat}')" 
                         class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
                             isActive 
                             ? 'bg-espresso text-cream shadow-xs' 
@@ -1186,7 +1168,7 @@
                     </div>
 
                     <div class="px-4 pb-4 sm:px-5 sm:pb-5">
-                        <button onclick="openProductModal('${product.id}', ${activeColorIdx})" 
+                        <button type="button" onclick="openProductModal('${product.id}', ${activeColorIdx})" 
                             ${!product.inStock ? 'disabled' : ''}
                             class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                                 product.inStock 
@@ -1208,9 +1190,6 @@
             renderProducts();
         }
 
-        // ==========================================
-        // 6. نافذة تفاصيل القماش واختيار الأمتار
-        // ==========================================
         function openProductModal(productId, initialColorIdx = 0) {
             const product = storeState.products.find(p => p.id === productId);
             if (!product) return;
@@ -1307,9 +1286,6 @@
             document.getElementById('modalTotalPrice').textContent = `${total.toFixed(2)} دينار`;
         }
 
-        // ==========================================
-        // 7. سلة المشتريات والطلب عبر واتساب
-        // ==========================================
         function addCurrentModalToCart() {
             if (!currentModalProduct || !currentModalProduct.inStock) return;
             const meters = parseFloat(document.getElementById('modalMetersInput').value);
@@ -1391,14 +1367,14 @@
                             </div>
                             <div class="flex items-center justify-between mt-2.5">
                                 <div class="flex items-center gap-2 bg-sand rounded-lg px-2 py-1 text-xs font-bold text-espresso">
-                                    <button onclick="updateCartItemMeters(${idx}, -0.5)" class="hover:text-goldDark px-1">-</button>
+                                    <button type="button" onclick="updateCartItemMeters(${idx}, -0.5)" class="hover:text-goldDark px-1">-</button>
                                     <span>${item.meters} م</span>
-                                    <button onclick="updateCartItemMeters(${idx}, 0.5)" class="hover:text-goldDark px-1">+</button>
+                                    <button type="button" onclick="updateCartItemMeters(${idx}, 0.5)" class="hover:text-goldDark px-1">+</button>
                                 </div>
                                 <span class="text-sm font-extrabold text-goldDark">${itemTotal.toFixed(2)} د.أ</span>
                             </div>
                         </div>
-                        <button onclick="removeCartItem(${idx})" class="text-taupe hover:text-red-500 p-1.5 transition-colors" title="حذف">
+                        <button type="button" onclick="removeCartItem(${idx})" class="text-taupe hover:text-red-500 p-1.5 transition-colors" title="حذف">
                             <i class="fa-solid fa-trash-can text-sm"></i>
                         </button>
                     </div>
@@ -1464,9 +1440,6 @@
             window.open(whatsappUrl, '_blank');
         }
 
-        // ==========================================
-        // 8. لوحة تحكم المالك (Owner Panel & PIN Lock)
-        // ==========================================
         function openOwnerAuth() {
             if (isOwnerLoggedIn) {
                 openOwnerDashboard();
@@ -1606,14 +1579,14 @@
                             <span class="text-xs text-espressoLight">د.أ</span>
                         </div>
 
-                        <button onclick="toggleFabricStock('${item.id}')" 
+                        <button type="button" onclick="toggleFabricStock('${item.id}')" 
                             class="px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                                 item.inStock ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-600 border border-red-200'
                             }">
                             ${item.inStock ? 'متوفر' : 'نفد'}
                         </button>
 
-                        <button onclick="deleteFabric('${item.id}')" 
+                        <button type="button" onclick="deleteFabric('${item.id}')" 
                             class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition-colors" title="حذف القماش">
                             <i class="fa-solid fa-trash-can text-xs"></i>
                         </button>
@@ -1767,9 +1740,6 @@
             showToast('تم تحديث القائمة من بيانات المتجر');
         }
 
-        // ==========================================
-        // 9. نظام التنبيهات الأنيقة (Toast)
-        // ==========================================
         let toastTimeout;
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toastNotification');
