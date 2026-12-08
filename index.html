@@ -362,8 +362,8 @@
                         </div>
 
                         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 bg-sand rounded-2xl border border-beige">
-                            <span id="pickedColorSwatch" class="w-9 h-9 rounded-xl border border-black/20 shrink-0" style="background-color: #E0115F;"></span>
-                            <span id="pickedColorHexText" class="text-xs font-mono font-bold text-espresso shrink-0">#E0115F</span>
+                            <span id="pickedColorSwatch" class="w-9 h-9 rounded-xl border border-black/20 shrink-0" style="background-color: #FFFFFF;"></span>
+                            <span id="pickedColorHexText" class="text-xs font-mono font-bold text-espresso shrink-0">#FFFFFF</span>
                             <input type="text" id="pickedColorNameInput"
                                 onkeydown="if(event.key==='Enter'){ event.preventDefault(); addPickedColorToProduct(); }"
                                 placeholder="اكتب اسم اللون هنا..."
@@ -398,33 +398,33 @@
     </div>
 
     <script>
-        const PALETTE_COLUMNS = ["YELLOW", "ORANGE", "RED", "PINK", "VIOLET", "BLUE", "GREEN", "BROWN", "GRAY"];
+        const PALETTE_COLUMNS = ["YELLOW", "ORANGE", "RED", "PINK", "VIOLET", "BLUE", "GREEN", "BROWN", "GRAY", "BW"];
         const PALETTE_GRID = [
-            ["#FFFF00", "#FC6600", "#D00000", "#FC0FC0", "#8F00FF", "#0018A8", "#008000", "#964B00", "#808080"],
-            ["#F8DE7E", "#FFD700", "#FA8072", "#E0115F", "#B43757", "#1560BD", "#228B22", "#4B3A26", "#787276"],
-            ["#FFD300", "#DAA520", "#FF2400", "#FF0090", "#E0B0FF", "#7285A5", "#BCB88A", "#D2691E", "#888078"],
-            ["#FCF4A3", "#FF7518", "#7C0A02", "#FF66CC", "#C54B8C", "#87CEEB", "#808000", "#3B2F2F", "#E8ECEB"],
-            ["#FCD12A", "#CC7722", "#ED2939", "#FF00FF", "#E6E6FA", "#4C516D", "#BFFF00", "#CD5700", "#D6CFC7"],
-            ["#EFFD5F", "#C49102", "#CD5C5C", "#F64A8A", "#DA70D6", "#5D8AA8", "#355E3B", "#635147", "#C7C6C1"],
-            ["#FCE205", "#F28500", "#C21807", "#DE3163", "#C8A2C8", "#89CFF0", "#00A86B", "#9A7B4F", "#738276"],
-            ["#EEDC82", "#FC6A03", "#B22222", "#FF69B4", "#8F00FF", "#000080", "#8F9779", "#7B3F00", "#B8B7AB"],
-            ["#FFFDD0", "#EB9605", "#800000", "#EC5578", "#6F2DA8", "#4682B4", "#4F7942", "#4F2D18", "#899499"],
-            ["#FFE5B4", "#ED9121", "#A45A52", "#F88379", "#9966CC", "#56A0D3", "#29AB87", "#5C2C06", "#71797E"],
-            ["#F8E473", "#FBCEB1", "#E30B5D", "#DE3163", "#702963", "#40E0D0", "#A9BA9D", "#AF6E4D", "#918E85"],
-            ["#FFDB58", "#CD7F32", "#FF0800", "#FF1493", "#B53389", "#6495ED", "#8A9A5B", "#773F1A", "#48494B"],
-            ["#C2B280", "#B56727", "#960018", "#FF69B4", "#7851A9", "#008ECC", "#3EB489", "#4A2511", "#898886"],
-            ["#FBEC5D", "#B66A50", "#CA3435", "#DB7093", "#81007F", "#0F52BA", "#01796F", "#966F33", "#97978F"],
-            ["#FEE12B", "#B7410E", "#DC143C", "#F4C2C2", "#8E4585", "#007FFF", "#4B5320", "#371D10", "#818380"],
-            ["#D5B85A", "#FFBF00", "#800020", "#FF007F", "#614051", "#1034A6", "#50C878", "#3C280D", "#808588"],
-            ["#F9E29C", "#7A3803", "#5E1914", "#E75480", "#5D3954", "#0F4D92", "#4CBB17", "#795C32", "#363636"],
-            ["#704214", "#CC5500", "#C04000", "#FFC0CB", "#4B0082", "#003153", "#043927", "#967969", "#B2BEB5"],
-            ["#E6C229", "#E67E22", "#9B111E", "#FF85A2", "#663399", "#1D2951", "#2E8B57", "#6F4E37", "#3E424B"],
-            ["#C9A227", "#D35400", "#6E0B14", "#F778A1", "#4A235A", "#0B1D3A", "#1E5631", "#80461B", "#36454F"]
+            ["#FFFF00", "#FC6600", "#D00000", "#FC0FC0", "#8F00FF", "#0018A8", "#008000", "#964B00", "#808080", "#FFFFFF"],
+            ["#F8DE7E", "#FFD700", "#FA8072", "#E0115F", "#B43757", "#1560BD", "#228B22", "#4B3A26", "#787276", "#000000"],
+            ["#FFD300", "#DAA520", "#FF2400", "#FF0090", "#E0B0FF", "#7285A5", "#BCB88A", "#D2691E", "#888078", "#F5F5F5"],
+            ["#FCF4A3", "#FF7518", "#7C0A02", "#FF66CC", "#C54B8C", "#87CEEB", "#808000", "#3B2F2F", "#E8ECEB", "#1A1A1A"],
+            ["#FCD12A", "#CC7722", "#ED2939", "#FF00FF", "#E6E6FA", "#4C516D", "#BFFF00", "#CD5700", "#D6CFC7", "#FAFAFA"],
+            ["#EFFD5F", "#C49102", "#CD5C5C", "#F64A8A", "#DA70D6", "#5D8AA8", "#355E3B", "#635147", "#C7C6C1", "#262626"],
+            ["#FCE205", "#F28500", "#C21807", "#DE3163", "#C8A2C8", "#89CFF0", "#00A86B", "#9A7B4F", "#738276", "#FFFFFF"],
+            ["#EEDC82", "#FC6A03", "#B22222", "#FF69B4", "#8F00FF", "#000080", "#8F9779", "#7B3F00", "#B8B7AB", "#000000"],
+            ["#FFFDD0", "#EB9605", "#800000", "#EC5578", "#6F2DA8", "#4682B4", "#4F7942", "#4F2D18", "#899499", "#F8F8F8"],
+            ["#FFE5B4", "#ED9121", "#A45A52", "#F88379", "#9966CC", "#56A0D3", "#29AB87", "#5C2C06", "#71797E", "#121212"],
+            ["#F8E473", "#FBCEB1", "#E30B5D", "#DE3163", "#702963", "#40E0D0", "#A9BA9D", "#AF6E4D", "#918E85", "#FFFFFF"],
+            ["#FFDB58", "#CD7F32", "#FF0800", "#FF1493", "#B53389", "#6495ED", "#8A9A5B", "#773F1A", "#48494B", "#000000"],
+            ["#C2B280", "#B56727", "#960018", "#FF69B4", "#7851A9", "#008ECC", "#3EB489", "#4A2511", "#898886", "#FFFFFF"],
+            ["#FBEC5D", "#B66A50", "#CA3435", "#DB7093", "#81007F", "#0F52BA", "#01796F", "#966F33", "#97978F", "#000000"],
+            ["#FEE12B", "#B7410E", "#DC143C", "#F4C2C2", "#8E4585", "#007FFF", "#4B5320", "#371D10", "#818380", "#FFFFFF"],
+            ["#D5B85A", "#FFBF00", "#800020", "#FF007F", "#614051", "#1034A6", "#50C878", "#3C280D", "#808588", "#000000"],
+            ["#F9E29C", "#7A3803", "#5E1914", "#E75480", "#5D3954", "#0F4D92", "#4CBB17", "#795C32", "#363636", "#FFFFFF"],
+            ["#704214", "#CC5500", "#C04000", "#FFC0CB", "#4B0082", "#003153", "#043927", "#967969", "#B2BEB5", "#000000"],
+            ["#E6C229", "#E67E22", "#9B111E", "#FF85A2", "#663399", "#1D2951", "#2E8B57", "#6F4E37", "#3E424B", "#FFFFFF"],
+            ["#C9A227", "#D35400", "#6E0B14", "#F778A1", "#4A235A", "#0B1D3A", "#1E5631", "#80461B", "#36454F", "#000000"]
         ];
 
-        const STORAGE_KEY_STORE = 'bayazid_store_v7';
-        const STORAGE_KEY_CART = 'bayazid_cart_v7';
-        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v7';
+        const STORAGE_KEY_STORE = 'bayazid_store_v8';
+        const STORAGE_KEY_CART = 'bayazid_cart_v8';
+        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v8';
 
         let storeState = {
             whatsappNumber: "962790000000",
@@ -439,14 +439,35 @@
         let customColorsList = [];
         let currentModalProduct = null;
         let selectedColorIndex = 0;
-        let selectedPaletteHex = "#E0115F";
+        let selectedPaletteHex = "#FFFFFF";
 
         function saveStoreToStorage() {
-            localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(storeState));
+            try {
+                localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(storeState));
+                return true;
+            } catch (e) {
+                // إذا امتلأت مساحة التخزين بسبب فيديو كبير، نحفظ نسخة خفيفة بدون الفيديوهات الكبيرة لتفادي فشل الحفظ
+                try {
+                    const lightweight = {
+                        ...storeState,
+                        products: storeState.products.map(p => ({
+                            ...p,
+                            videos: (p.videos || []).filter(v => typeof v === 'string' && v.startsWith('http'))
+                        }))
+                    };
+                    localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(lightweight));
+                    showToast('تم حفظ المنتج (الفيديو المرفوع كبير جداً فسيظهر في الجلسة الحالية أو ضع رابط فيديو)');
+                } catch (e2) {
+                    showToast('المنتج ظاهر الآن، لكن مساحة المتصفح ممتلئة للحفظ الدائم');
+                }
+                return false;
+            }
         }
 
         function saveCartToStorage() {
-            localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+            try {
+                localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+            } catch (e) {}
         }
 
         function saveCustomerInfo() {
@@ -454,7 +475,9 @@
                 name: document.getElementById('customerName').value,
                 city: document.getElementById('customerCity').value
             };
-            localStorage.setItem(STORAGE_KEY_CUSTOMER, JSON.stringify(info));
+            try {
+                localStorage.setItem(STORAGE_KEY_CUSTOMER, JSON.stringify(info));
+            } catch (e) {}
         }
 
         function loadCustomerInfo() {
@@ -517,13 +540,13 @@
 
         function renderInteractiveColorTable() {
             const container = document.getElementById('interactiveColorTable');
-            let html = `<div class="grid grid-cols-10 gap-1 text-[10px] font-bold text-center text-espressoLight pb-1">
+            let html = `<div class="grid grid-cols-11 gap-1 text-[10px] font-bold text-center text-espressoLight pb-1">
                 <div>#</div>
                 ${PALETTE_COLUMNS.map(col => `<div>${col}</div>`).join('')}
             </div>`;
 
             PALETTE_GRID.forEach((row, rIdx) => {
-                html += `<div class="grid grid-cols-10 gap-1 items-center">
+                html += `<div class="grid grid-cols-11 gap-1 items-center">
                     <div class="text-[10px] font-bold text-center text-espressoLight">${rIdx + 1}</div>
                     ${row.map((hex, cIdx) => {
                         const isSelected = selectedPaletteHex.toUpperCase() === hex.toUpperCase();
@@ -531,7 +554,7 @@
                             onclick="selectPaletteHex('${hex}')"
                             title="${PALETTE_COLUMNS[cIdx]} ${rIdx + 1} (${hex})"
                             style="background-color: ${hex};"
-                            class="h-5 w-full rounded-xs border ${isSelected ? 'border-espresso ring-2 ring-espresso scale-105' : 'border-black/15 hover:scale-105'} transition-transform">
+                            class="h-5 w-full rounded-xs border ${isSelected ? 'border-espresso ring-2 ring-espresso scale-105' : 'border-black/20 hover:scale-105'} transition-transform">
                         </button>`;
                     }).join('')}
                 </div>`;
@@ -652,7 +675,7 @@
                             </div>
                             <div class="flex items-center gap-2 mt-3 flex-wrap">
                                 ${(p.colors || []).map(c => `
-                                    <span class="w-5 h-5 rounded-full border border-beige shadow-2xs" style="background-color: ${escapeAttr(c.hex)};" title="${escapeAttr(c.name)}"></span>
+                                    <span class="w-5 h-5 rounded-full border border-black/20 shadow-2xs" style="background-color: ${escapeAttr(c.hex)};" title="${escapeAttr(c.name)}"></span>
                                 `).join('')}
                             </div>
                         </div>
@@ -752,7 +775,7 @@
                             ? 'border-espresso bg-espresso text-cream'
                             : 'border-beige bg-white text-espresso hover:border-gold'
                     }">
-                    <span class="w-4 h-4 rounded-full border border-black/10" style="background-color: ${escapeAttr(col.hex)};"></span>
+                    <span class="w-4 h-4 rounded-full border border-black/15" style="background-color: ${escapeAttr(col.hex)};"></span>
                     <span>${escapeHtml(col.name)}</span>
                 </button>
             `).join('');
@@ -985,6 +1008,27 @@
             });
         }
 
+        function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(1, Math.round(img.width * scale));
+                        canvas.height = Math.max(1, Math.round(img.height * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve(ev.target.result);
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
         async function saveAdminProduct() {
             const name = document.getElementById('adminProductName').value.trim();
             const selectVal = document.getElementById('adminCategorySelect').value;
@@ -1019,7 +1063,7 @@
             let images = [];
             if (imageFiles && imageFiles.length > 0) {
                 for (const f of imageFiles) {
-                    images.push(await readFileAsDataUrl(f));
+                    images.push(await compressImageFile(f));
                 }
             }
 
