@@ -323,14 +323,27 @@
                         <input type="file" id="adminProductImagesInput" multiple accept="image/*" class="w-full text-xs">
                     </div>
 
-                    <!-- الألوان المثبتة + خيار إضافة لون عند الحاجة -->
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <label class="text-xs font-bold text-espresso">الألوان المثبتة للمنتج:</label>
-                            <button type="button" onclick="addAdminColorInput()" class="px-3 py-1 bg-sand hover:bg-beige text-xs font-bold rounded-lg border border-beige">
-                                + إضافة لون إضافي
+                    <!-- جدول باليت الألوان التفاعلي + كتابة الاسم + زر إضافة -->
+                    <div class="space-y-3">
+                        <label class="block text-xs font-bold text-espresso">1) اضغط على اللون من الجدول، 2) اكتب اسمه، 3) اضغط إضافة:</label>
+
+                        <div class="p-3 bg-sand/70 rounded-2xl border border-beige overflow-x-auto">
+                            <div id="interactiveColorTable" class="min-w-[640px] space-y-1"></div>
+                        </div>
+
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5 bg-sand rounded-2xl border border-beige">
+                            <span id="pickedColorSwatch" class="w-9 h-9 rounded-xl border border-black/20 shrink-0" style="background-color: #E0115F;"></span>
+                            <span id="pickedColorHexText" class="text-xs font-mono font-bold text-espresso shrink-0">#E0115F</span>
+                            <input type="text" id="pickedColorNameInput"
+                                onkeydown="if(event.key==='Enter'){ event.preventDefault(); addPickedColorToProduct(); }"
+                                placeholder="اكتب اسم اللون هنا..."
+                                class="flex-1 p-2 bg-white rounded-xl border border-beige text-xs">
+                            <button type="button" onclick="addPickedColorToProduct()"
+                                class="px-4 py-2 rounded-xl bg-espresso hover:bg-goldDark text-cream text-xs font-bold shrink-0 transition-colors">
+                                + إضافة اللون
                             </button>
                         </div>
+
                         <div id="adminColorsContainer" class="space-y-2"></div>
                     </div>
 
@@ -355,28 +368,34 @@
     </div>
 
     <script>
-        // مجموعة الألوان المثبتة من الباليت
-        const FIXED_PALETTE_COLORS = [
-            { name: "Yellow", hex: "#FFFF00" },
-            { name: "Orange", hex: "#FC6600" },
-            { name: "Red", hex: "#D00000" },
-            { name: "Pink", hex: "#FC0FC0" },
-            { name: "Violet", hex: "#8F00FF" },
-            { name: "Blue", hex: "#0018A8" },
-            { name: "Green", hex: "#008000" },
-            { name: "Brown", hex: "#964B00" },
-            { name: "Gray", hex: "#808080" },
-            { name: "Ruby", hex: "#E0115F" },
-            { name: "Navy", hex: "#000080" },
-            { name: "Burgundy", hex: "#800020" },
-            { name: "Gold", hex: "#FFD700" },
-            { name: "Emerald", hex: "#50C878" },
-            { name: "Charcoal", hex: "#36454F" }
+        // جدول باليت الألوان (9 أعمدة × 20 صفاً مستوحاة من الصورة)
+        const PALETTE_COLUMNS = ["YELLOW", "ORANGE", "RED", "PINK", "VIOLET", "BLUE", "GREEN", "BROWN", "GRAY"];
+        const PALETTE_GRID = [
+            ["#FFFF00", "#FC6600", "#D00000", "#FC0FC0", "#8F00FF", "#0018A8", "#008000", "#964B00", "#808080"],
+            ["#F8DE7E", "#FFD700", "#FA8072", "#E0115F", "#B43757", "#1560BD", "#228B22", "#4B3A26", "#787276"],
+            ["#FFD300", "#DAA520", "#FF2400", "#FF0090", "#E0B0FF", "#7285A5", "#BCB88A", "#D2691E", "#888078"],
+            ["#FCF4A3", "#FF7518", "#7C0A02", "#FF66CC", "#C54B8C", "#87CEEB", "#808000", "#3B2F2F", "#E8ECEB"],
+            ["#FCD12A", "#CC7722", "#ED2939", "#FF00FF", "#E6E6FA", "#4C516D", "#BFFF00", "#CD5700", "#D6CFC7"],
+            ["#EFFD5F", "#C49102", "#CD5C5C", "#F64A8A", "#DA70D6", "#5D8AA8", "#355E3B", "#635147", "#C7C6C1"],
+            ["#FCE205", "#F28500", "#C21807", "#DE3163", "#C8A2C8", "#89CFF0", "#00A86B", "#9A7B4F", "#738276"],
+            ["#EEDC82", "#FC6A03", "#B22222", "#FF69B4", "#8F00FF", "#000080", "#8F9779", "#7B3F00", "#B8B7AB"],
+            ["#FFFDD0", "#EB9605", "#800000", "#EC5578", "#6F2DA8", "#4682B4", "#4F7942", "#4F2D18", "#899499"],
+            ["#FFE5B4", "#ED9121", "#A45A52", "#F88379", "#9966CC", "#56A0D3", "#29AB87", "#5C2C06", "#71797E"],
+            ["#F8E473", "#FBCEB1", "#E30B5D", "#DE3163", "#702963", "#40E0D0", "#A9BA9D", "#AF6E4D", "#918E85"],
+            ["#FFDB58", "#CD7F32", "#FF0800", "#FF1493", "#B53389", "#6495ED", "#8A9A5B", "#773F1A", "#48494B"],
+            ["#C2B280", "#B56727", "#960018", "#FF69B4", "#7851A9", "#008ECC", "#3EB489", "#4A2511", "#898886"],
+            ["#FBEC5D", "#B66A50", "#CA3435", "#DB7093", "#81007F", "#0F52BA", "#01796F", "#966F33", "#97978F"],
+            ["#FEE12B", "#B7410E", "#DC143C", "#F4C2C2", "#8E4585", "#007FFF", "#4B5320", "#371D10", "#818380"],
+            ["#D5B85A", "#FFBF00", "#800020", "#FF007F", "#614051", "#1034A6", "#50C878", "#3C280D", "#808588"],
+            ["#F9E29C", "#7A3803", "#5E1914", "#E75480", "#5D3954", "#0F4D92", "#4CBB17", "#795C32", "#363636"],
+            ["#704214", "#CC5500", "#C04000", "#FFC0CB", "#4B0082", "#003153", "#043927", "#967969", "#B2BEB5"],
+            ["#E6C229", "#E67E22", "#9B111E", "#FF85A2", "#663399", "#1D2951", "#2E8B57", "#6F4E37", "#3E424B"],
+            ["#C9A227", "#D35400", "#6E0B14", "#F778A1", "#4A235A", "#0B1D3A", "#1E5631", "#80461B", "#36454F"]
         ];
 
-        const STORAGE_KEY_STORE = 'bayazid_store_v5';
-        const STORAGE_KEY_CART = 'bayazid_cart_v5';
-        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v5';
+        const STORAGE_KEY_STORE = 'bayazid_store_v6';
+        const STORAGE_KEY_CART = 'bayazid_cart_v6';
+        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v6';
 
         let storeState = {
             whatsappNumber: "962790000000",
@@ -391,6 +410,7 @@
         let customColorsList = [];
         let currentModalProduct = null;
         let selectedColorIndex = 0;
+        let selectedPaletteHex = "#E0115F";
 
         function saveStoreToStorage() {
             localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(storeState));
@@ -438,6 +458,8 @@
                 try { cart = JSON.parse(savedCart); } catch (e) { cart = []; }
             }
 
+            renderInteractiveColorTable();
+            updatePickedColorPreview(selectedPaletteHex);
             loadCustomerInfo();
             updateLockIconUI();
             renderCategories();
@@ -445,10 +467,57 @@
             updateCartUI();
         }
 
-        function loadFixedColorsIntoAdmin(colorsArray = FIXED_PALETTE_COLORS) {
-            document.getElementById('adminColorsContainer').innerHTML = '';
-            customColorsList = [];
-            (colorsArray || FIXED_PALETTE_COLORS).forEach(c => addAdminColorInput(c.name, c.hex));
+        function renderInteractiveColorTable() {
+            const container = document.getElementById('interactiveColorTable');
+            let html = `<div class="grid grid-cols-10 gap-1 text-[10px] font-bold text-center text-espressoLight pb-1">
+                <div>#</div>
+                ${PALETTE_COLUMNS.map(col => `<div>${col}</div>`).join('')}
+            </div>`;
+
+            PALETTE_GRID.forEach((row, rIdx) => {
+                html += `<div class="grid grid-cols-10 gap-1 items-center">
+                    <div class="text-[10px] font-bold text-center text-espressoLight">${rIdx + 1}</div>
+                    ${row.map((hex, cIdx) => {
+                        const isSelected = selectedPaletteHex.toUpperCase() === hex.toUpperCase();
+                        return `<button type="button"
+                            onclick="selectPaletteHex('${hex}')"
+                            title="${PALETTE_COLUMNS[cIdx]} ${rIdx + 1} (${hex})"
+                            style="background-color: ${hex};"
+                            class="h-5 w-full rounded-xs border ${isSelected ? 'border-espresso ring-2 ring-espresso scale-105' : 'border-black/15 hover:scale-105'} transition-transform">
+                        </button>`;
+                    }).join('')}
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectPaletteHex(hex) {
+            selectedPaletteHex = hex;
+            updatePickedColorPreview(hex);
+            renderInteractiveColorTable();
+            const nameInput = document.getElementById('pickedColorNameInput');
+            if (nameInput) nameInput.focus();
+        }
+
+        function updatePickedColorPreview(hex) {
+            const swatch = document.getElementById('pickedColorSwatch');
+            const hexText = document.getElementById('pickedColorHexText');
+            if (swatch) swatch.style.backgroundColor = hex;
+            if (hexText) hexText.textContent = hex;
+        }
+
+        function addPickedColorToProduct() {
+            const nameInp = document.getElementById('pickedColorNameInput');
+            const colorName = nameInp.value.trim();
+            if (!colorName) {
+                showToast('اكتب اسم اللون أولاً');
+                nameInp.focus();
+                return;
+            }
+            addAdminColorInput(colorName, selectedPaletteHex);
+            nameInp.value = '';
+            showToast(`تمت إضافة اللون: ${colorName}`);
         }
 
         function getAllCategories() {
@@ -581,7 +650,7 @@
             if (!currentModalProduct) return;
             const colors = currentModalProduct.colors && currentModalProduct.colors.length
                 ? currentModalProduct.colors
-                : FIXED_PALETTE_COLORS;
+                : [{ name: 'أساسي', hex: '#B8965A' }];
             const container = document.getElementById('modalColorSwatches');
             const active = colors[selectedColorIndex] || colors[0];
             document.getElementById('modalSelectedColorName').textContent = active.name;
@@ -616,7 +685,7 @@
             const m = Math.max(0.5, parseFloat(document.getElementById('modalMetersInput').value) || 1);
             const colors = currentModalProduct.colors && currentModalProduct.colors.length
                 ? currentModalProduct.colors
-                : FIXED_PALETTE_COLORS;
+                : [{ name: 'أساسي', hex: '#B8965A' }];
             const c = colors[selectedColorIndex] || colors[0];
 
             cart.push({
@@ -748,9 +817,7 @@
 
         function showDashboard() {
             populateCategorySelect();
-            if (customColorsList.length === 0) {
-                loadFixedColorsIntoAdmin(FIXED_PALETTE_COLORS);
-            }
+            renderInteractiveColorTable();
             renderAdminProductsList();
             const dash = document.getElementById('ownerDashboardModal');
             dash.classList.remove('hidden');
@@ -810,8 +877,10 @@
             document.getElementById('adminProductPrice').value = '';
             document.getElementById('adminCustomCategoryInput').value = '';
             document.getElementById('adminProductImagesInput').value = '';
+            document.getElementById('pickedColorNameInput').value = '';
+            document.getElementById('adminColorsContainer').innerHTML = '';
+            customColorsList = [];
             populateCategorySelect();
-            loadFixedColorsIntoAdmin(FIXED_PALETTE_COLORS);
         }
 
         async function saveAdminProduct() {
@@ -837,7 +906,7 @@
                     const el = document.getElementById(cid);
                     if (!el) return null;
                     return {
-                        name: el.querySelector('.color-name').value.trim() || 'لون مثبت',
+                        name: el.querySelector('.color-name').value.trim() || 'لون مخصص',
                         hex: el.querySelector('.color-hex').value || '#B8965A'
                     };
                 })
@@ -878,7 +947,7 @@
                     name,
                     category,
                     price,
-                    colors: colors.length ? colors : FIXED_PALETTE_COLORS,
+                    colors: colors.length ? colors : [{ name: 'أساسي', hex: '#B8965A' }],
                     images,
                     width: "150 سم",
                     inStock: true
@@ -922,7 +991,10 @@
             document.getElementById('adminProductName').value = p.name;
             document.getElementById('adminProductPrice').value = p.price;
             populateCategorySelect(p.category);
-            loadFixedColorsIntoAdmin(p.colors && p.colors.length ? p.colors : FIXED_PALETTE_COLORS);
+
+            document.getElementById('adminColorsContainer').innerHTML = '';
+            customColorsList = [];
+            (p.colors || []).forEach(c => addAdminColorInput(c.name, c.hex));
         }
 
         function deleteAdminProduct(id) {
