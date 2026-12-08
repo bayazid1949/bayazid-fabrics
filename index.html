@@ -45,7 +45,6 @@
         .group:hover .fabric-zoom { transform: scale(1.06); }
     </style>
 
-    <!-- أضف منتجاتك هنا مباشرة لتظهر تلقائياً للجميع -->
     <script id="embedded-store-state" type="application/json">
     {
         "whatsappNumber": "962790000000",
@@ -64,8 +63,8 @@
                     "https://images.unsplash.com/photo-1599140843913-899479b1836a?auto=format&fit=crop&w=800&q=80"
                 ],
                 "colors": [
-                    { "name": "كشمير وردي ترابي", "hex": "#9E5860" },
-                    { "name": "كحلي بترولي", "hex": "#3B5260" }
+                    { "name": "Ruby", "hex": "#E0115F" },
+                    { "name": "Navy", "hex": "#000080" }
                 ]
             }
         ]
@@ -74,4 +73,885 @@
 </head>
 <body class="font-sans antialiased selection:bg-gold selection:text-white">
 
-    <div class="bg-espresso text-sand text-xs py-2 px-4 text
+    <div class="bg-espresso text-sand text-xs py-2 px-4 text-center tracking-wide">
+        <span>✨ تشكيلة الشتاء والسهرات الجديدة متوفرة الآن • البيع بالمتر وتوصيل لجميع المناطق ✨</span>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-beige transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('الكل')">
+                    <div class="w-11 h-11 rounded-full bg-sand border border-gold/50 flex items-center justify-center shadow-xs">
+                        <span class="font-serif text-2xl font-bold text-gold">ب</span>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-espresso tracking-tight leading-none">بايزيد للأقمشة</h1>
+                        <p class="text-[10px] sm:text-[11px] text-espressoLight mt-1 tracking-widest uppercase">Bayazid Luxury Fabrics</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)"
+                            placeholder="ابحث عن مخمل، ساتان، كاروهات، ترتر..."
+                            class="w-full bg-sand/70 border border-beige rounded-full py-2.5 pr-11 pl-4 text-sm text-espresso placeholder-espressoLight/70 focus:outline-none focus:border-gold focus:bg-white transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-espressoLight text-sm"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button type="button" onclick="openOwnerAuth()"
+                        class="flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-sand hover:bg-beige border border-taupe/40 text-espresso text-xs sm:text-sm font-medium transition-all shadow-2xs">
+                        <i class="fa-solid fa-lock text-gold" id="ownerLockIcon"></i>
+                        <span class="hidden sm:inline" id="ownerBtnText">إدارة المتجر</span>
+                    </button>
+
+                    <button type="button" onclick="toggleCart(true)"
+                        class="relative flex items-center gap-2 px-4 py-2.5 rounded-full bg-espresso hover:bg-espresso/90 text-cream text-sm font-medium transition-all shadow-md">
+                        <i class="fa-solid fa-bag-shopping text-gold"></i>
+                        <span class="hidden sm:inline">السلة</span>
+                        <span id="cartBadge" class="bg-gold text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن نوع القماش أو اللون..."
+                        class="w-full bg-sand/80 border border-beige rounded-full py-2 pr-10 pl-4 text-sm text-espresso placeholder-espressoLight/70 focus:outline-none focus:border-gold">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-espressoLight text-xs"></i>
+                </div>
+            </div>
+        </div>
+
+        <nav class="border-t border-beige/70 bg-sand/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="categoryTabs" class="flex items-center gap-2 sm:gap-2.5 py-3 overflow-x-auto no-scrollbar"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="relative bg-gradient-to-l from-sand via-cream to-sand border-b border-beige overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="max-w-xl text-center md:text-right space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 text-goldDark text-xs font-bold tracking-wide">
+                    تشكيلة مختارة بعناية
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso leading-tight">
+                    أناقة التفاصيل تبدأ من اختيار القماش
+                </h2>
+                <p class="text-espressoLight text-sm sm:text-base leading-relaxed">
+                    اكتشف أرقى خامات المخمل، الساتان، الكاروهات الشتوية. اختر اللون وعدد الأمتار واطلب مباشرة عبر واتساب.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+                <h3 id="currentCategoryTitle" class="text-xl sm:text-2xl font-bold text-espresso">جميع الأقمشة</h3>
+                <p id="productsCountText" class="text-xs text-espressoLight mt-1">يتم عرض كافة التشكيلة المتوفرة</p>
+            </div>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <div id="emptyState" class="hidden text-center py-16 bg-sand/50 rounded-3xl border border-beige">
+            <i class="fa-solid fa-layer-group text-4xl text-taupe mb-3"></i>
+            <h4 class="text-lg font-bold text-espresso">لا توجد أقمشة مطابقة لبحثك</h4>
+            <button type="button" onclick="resetFilters()"
+                class="mt-4 px-6 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-goldDark transition-colors">
+                عرض جميع الأقمشة
+            </button>
+        </div>
+    </main>
+
+    <footer class="bg-sand border-t border-beige mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-espressoLight">
+            © 2026 بايزيد للأقمشة - جميع الحقوق محفوظة
+        </div>
+    </footer>
+
+    <!-- Modal تفاصيل المنتج -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/60 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-cream border border-beige rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+            <button type="button" onclick="closeProductModal()" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="p-4 bg-sand flex flex-col justify-center items-center gap-4">
+                    <img id="modalMainImage" src="" alt="صورة القماش" class="w-full h-80 object-cover rounded-2xl shadow-md">
+                    <div id="modalThumbnails" class="flex gap-2 overflow-x-auto w-full pb-2"></div>
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span id="modalCategoryBadge" class="inline-block px-3 py-1 rounded-full bg-sand border border-beige text-xs font-bold text-goldDark mb-2"></span>
+                        <h2 id="modalTitle" class="text-2xl font-bold text-espresso leading-snug"></h2>
+                        <div class="flex items-baseline gap-2 mt-3">
+                            <span id="modalPricePerMeter" class="text-2xl font-extrabold text-goldDark">0.00</span>
+                            <span class="text-sm text-espressoLight">دينار / للمتر الواحد</span>
+                        </div>
+                        <p id="modalDescription" class="text-sm text-espressoLight mt-4 leading-relaxed"></p>
+
+                        <div class="mt-6">
+                            <span class="text-sm font-bold text-espresso block mb-2.5">
+                                اللون المختار: <span id="modalSelectedColorName" class="text-goldDark"></span>
+                            </span>
+                            <div id="modalColorSwatches" class="flex flex-wrap gap-2.5"></div>
+                        </div>
+
+                        <div class="mt-6">
+                            <span class="text-sm font-bold text-espresso block mb-2.5">حدد الكمية (بالمتر):</span>
+                            <div class="flex items-center gap-3">
+                                <div class="flex items-center border border-taupe rounded-xl bg-white overflow-hidden">
+                                    <button type="button" onclick="adjustMeters(-0.5)" class="w-10 h-10 flex items-center justify-center text-espresso hover:bg-sand font-bold">-</button>
+                                    <input type="number" id="modalMetersInput" value="1" min="0.5" step="0.5" oninput="updateModalTotal()" class="w-16 text-center font-bold text-espresso text-sm focus:outline-none">
+                                    <button type="button" onclick="adjustMeters(0.5)" class="w-10 h-10 flex items-center justify-center text-espresso hover:bg-sand font-bold">+</button>
+                                </div>
+                                <span id="modalTotalPrice" class="text-base font-bold text-espresso"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addCurrentModalToCart()" class="w-full py-3.5 rounded-2xl bg-espresso hover:bg-goldDark text-cream font-bold transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-bag-shopping"></i> أضف إلى سلة المشتريات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- السلة -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-espresso/50 backdrop-blur-xs"></div>
+        <div class="absolute inset-y-0 left-0 max-w-md w-full bg-cream shadow-2xl flex flex-col justify-between">
+            <div class="p-5 bg-sand border-b border-beige flex items-center justify-between">
+                <h3 class="font-bold text-lg text-espresso">سلة مشترياتك</h3>
+                <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-beige flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+            <div id="cartFooter" class="p-5 bg-sand border-t border-beige space-y-3">
+                <div class="flex justify-between font-bold text-espresso">
+                    <span>المجموع الإجمالي:</span>
+                    <span id="cartGrandTotal" class="text-goldDark">0.00 د.أ</span>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">الاسم الكريم (يمكن تعديله في أي وقت):</label>
+                    <input type="text" id="customerName" oninput="saveCustomerInfo()" placeholder="الاسم الكريم *" class="w-full p-2.5 rounded-xl border border-beige bg-white text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-espresso mb-1">المدينة / العنوان:</label>
+                    <input type="text" id="customerCity" oninput="saveCustomerInfo()" placeholder="المدينة / العنوان *" class="w-full p-2.5 rounded-xl border border-beige bg-white text-sm">
+                </div>
+                <button type="button" onclick="sendOrderViaWhatsApp()" class="w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold transition-all">
+                    إتمام الطلب عبر واتساب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة قفل لوحة التحكم (PIN) -->
+    <div id="ownerPinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/70 backdrop-blur-xs p-4">
+        <div class="bg-cream border border-beige rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-full bg-sand border border-gold/40 flex items-center justify-center mx-auto text-gold">
+                <i class="fa-solid fa-lock text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-espresso">الدخول إلى لوحة التحكم</h3>
+            <p class="text-xs text-espressoLight">أدخل رمز المرور الخاص بالمالك</p>
+            <input type="password" id="ownerPinInput" placeholder="رمز المرور"
+                onkeydown="if(event.key==='Enter') verifyOwnerPin()"
+                class="w-full p-3 rounded-xl border border-beige bg-white text-center text-sm focus:outline-none focus:border-gold">
+            <p id="ownerPinError" class="text-xs text-red-600 hidden">رمز المرور غير صحيح</p>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeOwnerPinModal()" class="flex-1 py-2.5 rounded-xl bg-sand border border-beige text-espresso text-sm font-bold">إلغاء</button>
+                <button type="button" onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-espresso text-cream text-sm font-bold hover:bg-goldDark">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="ownerDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/75 p-4">
+        <div class="bg-cream border border-beige rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 bg-espresso text-cream flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-unlock text-gold"></i>
+                    <h3 class="font-bold">لوحة تحكم المالك</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="lockOwnerDashboard()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs">قفل</button>
+                    <button type="button" onclick="closeOwnerDashboard()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <div class="bg-white p-5 rounded-2xl border border-beige space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h4 id="adminFormTitle" class="font-bold text-espresso">إضافة قماش جديد</h4>
+                        <button type="button" onclick="resetAdminForm()" class="text-xs text-goldDark underline">تفريغ الحقول</button>
+                    </div>
+
+                    <input type="hidden" id="editProductId">
+
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">اسم القماش (قابل للتعديل بأي وقت):</label>
+                        <input type="text" id="adminProductName" placeholder="مثال: مخمل شنيل فاخر" class="w-full p-3 rounded-xl border border-beige text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-espresso mb-1">اختر القسم بسهولة:</label>
+                            <select id="adminCategorySelect" onchange="handleCategorySelectChange()" class="w-full p-3 rounded-xl border border-beige bg-cream text-sm"></select>
+                        </div>
+                        <div id="customCategoryWrapper" class="hidden">
+                            <label class="block text-xs font-bold text-espresso mb-1">اسم القسم الجديد:</label>
+                            <input type="text" id="adminCustomCategoryInput" placeholder="اكتب اسم القسم الجديد..." class="w-full p-3 rounded-xl border border-beige text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">سعر المتر (د.أ):</label>
+                        <input type="number" id="adminProductPrice" step="0.1" min="0" placeholder="7.5" class="w-full p-3 rounded-xl border border-beige text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-espresso mb-1">صور المنتج (يمكنك رفع أكثر من صورة):</label>
+                        <input type="file" id="adminProductImagesInput" multiple accept="image/*" class="w-full text-xs">
+                    </div>
+
+                    <!-- الألوان المثبتة + خيار إضافة لون عند الحاجة -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold text-espresso">الألوان المثبتة للمنتج:</label>
+                            <button type="button" onclick="addAdminColorInput()" class="px-3 py-1 bg-sand hover:bg-beige text-xs font-bold rounded-lg border border-beige">
+                                + إضافة لون إضافي
+                            </button>
+                        </div>
+                        <div id="adminColorsContainer" class="space-y-2"></div>
+                    </div>
+
+                    <button type="button" onclick="saveAdminProduct()" class="w-full py-3 rounded-2xl bg-gold hover:bg-goldDark text-white font-bold transition-all">
+                        حفظ المنتج
+                    </button>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-espresso mb-3">المنتجات الحالية</h4>
+                    <div id="adminProductsList" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+        <div class="bg-espresso text-cream px-5 py-3.5 rounded-2xl shadow-xl border border-gold/40 flex items-center gap-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-gold text-lg shrink-0"></i>
+            <span id="toastMessage">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        // مجموعة الألوان المثبتة من الباليت
+        const FIXED_PALETTE_COLORS = [
+            { name: "Yellow", hex: "#FFFF00" },
+            { name: "Orange", hex: "#FC6600" },
+            { name: "Red", hex: "#D00000" },
+            { name: "Pink", hex: "#FC0FC0" },
+            { name: "Violet", hex: "#8F00FF" },
+            { name: "Blue", hex: "#0018A8" },
+            { name: "Green", hex: "#008000" },
+            { name: "Brown", hex: "#964B00" },
+            { name: "Gray", hex: "#808080" },
+            { name: "Ruby", hex: "#E0115F" },
+            { name: "Navy", hex: "#000080" },
+            { name: "Burgundy", hex: "#800020" },
+            { name: "Gold", hex: "#FFD700" },
+            { name: "Emerald", hex: "#50C878" },
+            { name: "Charcoal", hex: "#36454F" }
+        ];
+
+        const STORAGE_KEY_STORE = 'bayazid_store_v5';
+        const STORAGE_KEY_CART = 'bayazid_cart_v5';
+        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v5';
+
+        let storeState = {
+            whatsappNumber: "962790000000",
+            adminPin: "1234",
+            categories: ["مخمل وشنيل", "ساتان وحرير", "كاروهات شتوية", "أقمشة سهرات"],
+            products: []
+        };
+        let cart = [];
+        let activeCategory = 'الكل';
+        let activeSearchQuery = '';
+        let isOwnerUnlocked = false;
+        let customColorsList = [];
+        let currentModalProduct = null;
+        let selectedColorIndex = 0;
+
+        function saveStoreToStorage() {
+            localStorage.setItem(STORAGE_KEY_STORE, JSON.stringify(storeState));
+        }
+
+        function saveCartToStorage() {
+            localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+        }
+
+        function saveCustomerInfo() {
+            const info = {
+                name: document.getElementById('customerName').value,
+                city: document.getElementById('customerCity').value
+            };
+            localStorage.setItem(STORAGE_KEY_CUSTOMER, JSON.stringify(info));
+        }
+
+        function loadCustomerInfo() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_CUSTOMER);
+                if (raw) {
+                    const info = JSON.parse(raw);
+                    document.getElementById('customerName').value = info.name || '';
+                    document.getElementById('customerCity').value = info.city || '';
+                }
+            } catch (e) {}
+        }
+
+        function initStore() {
+            const embedded = JSON.parse(document.getElementById('embedded-store-state').textContent);
+            const savedStore = localStorage.getItem(STORAGE_KEY_STORE);
+            if (savedStore) {
+                try {
+                    const parsed = JSON.parse(savedStore);
+                    storeState = { ...embedded, ...parsed };
+                } catch (e) {
+                    storeState = embedded;
+                }
+            } else {
+                storeState = embedded;
+            }
+
+            const savedCart = localStorage.getItem(STORAGE_KEY_CART);
+            if (savedCart) {
+                try { cart = JSON.parse(savedCart); } catch (e) { cart = []; }
+            }
+
+            loadCustomerInfo();
+            updateLockIconUI();
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+        }
+
+        function loadFixedColorsIntoAdmin(colorsArray = FIXED_PALETTE_COLORS) {
+            document.getElementById('adminColorsContainer').innerHTML = '';
+            customColorsList = [];
+            (colorsArray || FIXED_PALETTE_COLORS).forEach(c => addAdminColorInput(c.name, c.hex));
+        }
+
+        function getAllCategories() {
+            const fromProducts = storeState.products.map(p => p.category).filter(Boolean);
+            const merged = [...(storeState.categories || []), ...fromProducts];
+            return [...new Set(merged)];
+        }
+
+        function renderCategories() {
+            const cats = ['الكل', ...getAllCategories()];
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = cats.map(cat => `
+                <button type="button" onclick="filterCategory('${escapeAttr(cat)}')"
+                    class="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
+                        activeCategory === cat
+                            ? 'bg-espresso text-cream'
+                            : 'bg-white text-espresso border border-beige hover:border-gold'
+                    }">
+                    <span>${escapeHtml(cat)}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('currentCategoryTitle').textContent =
+                activeCategory === 'الكل' ? 'جميع الأقمشة' : activeCategory;
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            activeSearchQuery = val;
+            document.getElementById('searchInput').value = val;
+            document.getElementById('mobileSearchInput').value = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = 'الكل';
+            activeSearchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const q = activeSearchQuery.toLowerCase().trim();
+            const filtered = storeState.products.filter(p => {
+                const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+                const matchSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    (p.category && p.category.toLowerCase().includes(q));
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('productsCountText').textContent = `عدد الأصناف: ${filtered.length}`;
+            const grid = document.getElementById('productsGrid');
+            const empty = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="group bg-white rounded-3xl border border-beige overflow-hidden shadow-2xs flex flex-col justify-between">
+                    <div onclick="openProductModal('${p.id}')" class="cursor-pointer relative aspect-[4/5] bg-sand overflow-hidden">
+                        <img src="${(p.images && p.images[0]) || ''}" alt="${escapeAttr(p.name)}" class="fabric-zoom w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cream/95 text-espresso text-xs font-bold">${escapeHtml(p.category)}</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 onclick="openProductModal('${p.id}')" class="font-bold text-espresso text-base cursor-pointer hover:text-goldDark">${escapeHtml(p.name)}</h4>
+                        <div class="flex items-baseline gap-1.5 mt-2">
+                            <span class="text-lg font-extrabold text-goldDark">${Number(p.price).toFixed(2)}</span>
+                            <span class="text-xs text-espressoLight">د.أ / متر</span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-3 flex-wrap">
+                            ${(p.colors || []).map(c => `
+                                <span class="w-5 h-5 rounded-full border border-beige shadow-2xs" style="background-color: ${escapeAttr(c.hex)};" title="${escapeAttr(c.name)}"></span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="p-4 pt-0">
+                        <button type="button" onclick="openProductModal('${p.id}')" class="w-full py-2 bg-sand hover:bg-beige text-espresso text-xs font-bold rounded-xl border border-beige transition-colors">
+                            عرض التفاصيل
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openProductModal(id) {
+            const p = storeState.products.find(x => x.id === id);
+            if (!p) return;
+            currentModalProduct = p;
+            selectedColorIndex = 0;
+
+            document.getElementById('modalMainImage').src = (p.images && p.images[0]) || '';
+            document.getElementById('modalCategoryBadge').textContent = p.category || '';
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalPricePerMeter').textContent = Number(p.price).toFixed(2);
+            document.getElementById('modalDescription').textContent = p.description || '';
+            document.getElementById('modalMetersInput').value = 1;
+
+            const thumbs = document.getElementById('modalThumbnails');
+            thumbs.innerHTML = (p.images || []).map(img => `
+                <img src="${img}" onclick="document.getElementById('modalMainImage').src='${img}'" class="w-16 h-16 object-cover rounded-xl cursor-pointer border hover:border-gold">
+            `).join('');
+
+            renderModalColors();
+            updateModalTotal();
+
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderModalColors() {
+            if (!currentModalProduct) return;
+            const colors = currentModalProduct.colors && currentModalProduct.colors.length
+                ? currentModalProduct.colors
+                : FIXED_PALETTE_COLORS;
+            const container = document.getElementById('modalColorSwatches');
+            const active = colors[selectedColorIndex] || colors[0];
+            document.getElementById('modalSelectedColorName').textContent = active.name;
+
+            container.innerHTML = colors.map((col, i) => `
+                <button type="button" onclick="selectedColorIndex=${i}; renderModalColors();"
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
+                        i === selectedColorIndex
+                            ? 'border-espresso bg-espresso text-cream'
+                            : 'border-beige bg-white text-espresso hover:border-gold'
+                    }">
+                    <span class="w-4 h-4 rounded-full border border-black/10" style="background-color: ${escapeAttr(col.hex)};"></span>
+                    <span>${escapeHtml(col.name)}</span>
+                </button>
+            `).join('');
+        }
+
+        function adjustMeters(delta) {
+            const inp = document.getElementById('modalMetersInput');
+            inp.value = Math.max(0.5, (parseFloat(inp.value) || 1) + delta);
+            updateModalTotal();
+        }
+
+        function updateModalTotal() {
+            if (!currentModalProduct) return;
+            const m = Math.max(0, parseFloat(document.getElementById('modalMetersInput').value) || 0);
+            document.getElementById('modalTotalPrice').textContent = `الإجمالي: ${(m * currentModalProduct.price).toFixed(2)} د.أ`;
+        }
+
+        function addCurrentModalToCart() {
+            if (!currentModalProduct) return;
+            const m = Math.max(0.5, parseFloat(document.getElementById('modalMetersInput').value) || 1);
+            const colors = currentModalProduct.colors && currentModalProduct.colors.length
+                ? currentModalProduct.colors
+                : FIXED_PALETTE_COLORS;
+            const c = colors[selectedColorIndex] || colors[0];
+
+            cart.push({
+                id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: currentModalProduct.name,
+                price: currentModalProduct.price,
+                colorName: c.name,
+                colorHex: c.hex,
+                image: (currentModalProduct.images && currentModalProduct.images[0]) || '',
+                meters: m
+            });
+            saveCartToStorage();
+            updateCartUI();
+            closeProductModal();
+            showToast('تمت الإضافة إلى السلة');
+            toggleCart(true);
+        }
+
+        function toggleCart(open) {
+            document.getElementById('cartDrawer').classList.toggle('hidden', !open);
+        }
+
+        function updateCartItemName(index, newName) {
+            if (!cart[index]) return;
+            cart[index].name = newName;
+            saveCartToStorage();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            saveCartToStorage();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartBadge').textContent = cart.length;
+            const cont = document.getElementById('cartItemsContainer');
+            let total = 0;
+
+            if (cart.length === 0) {
+                cont.innerHTML = `<div class="text-center py-12 text-sm text-espressoLight">السلة فارغة حالياً</div>`;
+                document.getElementById('cartGrandTotal').textContent = `0.00 د.أ`;
+                return;
+            }
+
+            cont.innerHTML = cart.map((item, i) => {
+                total += item.meters * item.price;
+                return `
+                    <div class="p-3 bg-white border border-beige rounded-2xl flex items-start justify-between gap-3">
+                        <img src="${item.image}" class="w-14 h-14 object-cover rounded-xl shrink-0">
+                        <div class="flex-1 space-y-1.5">
+                            <input type="text" value="${escapeAttr(item.name)}"
+                                oninput="updateCartItemName(${i}, this.value)"
+                                aria-label="تعديل اسم القماش في السلة"
+                                class="w-full px-2 py-1 rounded-lg border border-beige/80 bg-cream/60 text-xs font-bold text-espresso focus:outline-none focus:border-gold focus:bg-white">
+                            <div class="flex items-center gap-1.5 text-xs text-espressoLight">
+                                <span class="w-3 h-3 rounded-full inline-block border border-black/15" style="background-color:${escapeAttr(item.colorHex)}"></span>
+                                <span>${escapeHtml(item.colorName)} • ${item.meters} متر • ${(item.meters * item.price).toFixed(2)} د.أ</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeCartItem(${i})" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg" title="حذف">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartGrandTotal').textContent = `${total.toFixed(2)} د.أ`;
+        }
+
+        function sendOrderViaWhatsApp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة');
+                return;
+            }
+            const name = document.getElementById('customerName').value.trim() || 'غير محدد';
+            const city = document.getElementById('customerCity').value.trim() || 'غير محدد';
+            const total = cart.reduce((sum, i) => sum + i.meters * i.price, 0).toFixed(2);
+
+            let msg = `طلب جديد من بايزيد للأقمشة:\nالاسم: ${name}\nالعنوان: ${city}\n\nالأصناف:\n`;
+            msg += cart.map(i => `- ${i.name} (${i.meters} متر، اللون: ${i.colorName})`).join('\n');
+            msg += `\n\nالمجموع الإجمالي: ${total} د.أ`;
+
+            window.open(`https://wa.me/${storeState.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function updateLockIconUI() {
+            const icon = document.getElementById('ownerLockIcon');
+            icon.className = isOwnerUnlocked ? 'fa-solid fa-unlock text-gold' : 'fa-solid fa-lock text-gold';
+        }
+
+        function openOwnerAuth() {
+            if (isOwnerUnlocked) {
+                showDashboard();
+                return;
+            }
+            document.getElementById('ownerPinInput').value = '';
+            document.getElementById('ownerPinError').classList.add('hidden');
+            const m = document.getElementById('ownerPinModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            setTimeout(() => document.getElementById('ownerPinInput').focus(), 50);
+        }
+
+        function closeOwnerPinModal() {
+            const m = document.getElementById('ownerPinModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function verifyOwnerPin() {
+            const entered = document.getElementById('ownerPinInput').value.trim();
+            if (entered === (storeState.adminPin || '1234')) {
+                isOwnerUnlocked = true;
+                updateLockIconUI();
+                closeOwnerPinModal();
+                showDashboard();
+            } else {
+                document.getElementById('ownerPinError').classList.remove('hidden');
+            }
+        }
+
+        function lockOwnerDashboard() {
+            isOwnerUnlocked = false;
+            updateLockIconUI();
+            closeOwnerDashboard();
+            showToast('تم قفل لوحة التحكم');
+        }
+
+        function showDashboard() {
+            populateCategorySelect();
+            if (customColorsList.length === 0) {
+                loadFixedColorsIntoAdmin(FIXED_PALETTE_COLORS);
+            }
+            renderAdminProductsList();
+            const dash = document.getElementById('ownerDashboardModal');
+            dash.classList.remove('hidden');
+            dash.classList.add('flex');
+        }
+
+        function closeOwnerDashboard() {
+            const dash = document.getElementById('ownerDashboardModal');
+            dash.classList.add('hidden');
+            dash.classList.remove('flex');
+        }
+
+        function populateCategorySelect(selectedCat = '') {
+            const select = document.getElementById('adminCategorySelect');
+            const cats = getAllCategories();
+            select.innerHTML =
+                cats.map(c => `<option value="${escapeAttr(c)}" ${c === selectedCat ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('') +
+                `<option value="__NEW__">+ إضافة قسم جديد...</option>`;
+            handleCategorySelectChange();
+        }
+
+        function handleCategorySelectChange() {
+            const select = document.getElementById('adminCategorySelect');
+            const wrapper = document.getElementById('customCategoryWrapper');
+            wrapper.classList.toggle('hidden', select.value !== '__NEW__');
+        }
+
+        function addAdminColorInput(name = '', hex = '#B8965A') {
+            const id = 'col_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            customColorsList.push(id);
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = "flex items-center gap-2 p-2 bg-sand rounded-xl border border-beige";
+            div.innerHTML = `
+                <span class="w-7 h-7 rounded-lg border border-black/15 shrink-0" style="background-color: ${escapeAttr(hex)};"></span>
+                <input type="text" placeholder="اسم اللون" value="${escapeAttr(name)}"
+                    class="color-name flex-1 p-2 bg-white rounded-lg border border-beige text-xs">
+                <span class="color-hex-label text-[11px] text-espressoLight font-mono">${escapeAttr(hex)}</span>
+                <input type="hidden" class="color-hex" value="${escapeAttr(hex)}">
+                <button type="button" onclick="removeAdminColor('${id}')" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 text-red-600 rounded-lg text-xs font-bold">
+                    حذف
+                </button>
+            `;
+            document.getElementById('adminColorsContainer').appendChild(div);
+        }
+
+        function removeAdminColor(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+            customColorsList = customColorsList.filter(x => x !== id);
+        }
+
+        function resetAdminForm() {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('adminFormTitle').textContent = 'إضافة قماش جديد';
+            document.getElementById('adminProductName').value = '';
+            document.getElementById('adminProductPrice').value = '';
+            document.getElementById('adminCustomCategoryInput').value = '';
+            document.getElementById('adminProductImagesInput').value = '';
+            populateCategorySelect();
+            loadFixedColorsIntoAdmin(FIXED_PALETTE_COLORS);
+        }
+
+        async function saveAdminProduct() {
+            const name = document.getElementById('adminProductName').value.trim();
+            const selectVal = document.getElementById('adminCategorySelect').value;
+            const category = selectVal === '__NEW__'
+                ? document.getElementById('adminCustomCategoryInput').value.trim()
+                : selectVal.trim();
+            const price = parseFloat(document.getElementById('adminProductPrice').value);
+            const files = document.getElementById('adminProductImagesInput').files;
+
+            if (!name || !category || isNaN(price) || price <= 0) {
+                showToast('يرجى إدخال اسم القماش والقسم وسعر صحيح');
+                return;
+            }
+
+            if (category && !storeState.categories.includes(category)) {
+                storeState.categories.push(category);
+            }
+
+            const colors = customColorsList
+                .map(cid => {
+                    const el = document.getElementById(cid);
+                    if (!el) return null;
+                    return {
+                        name: el.querySelector('.color-name').value.trim() || 'لون مثبت',
+                        hex: el.querySelector('.color-hex').value || '#B8965A'
+                    };
+                })
+                .filter(Boolean);
+
+            let images = [];
+            if (files && files.length > 0) {
+                for (const f of files) {
+                    images.push(await new Promise(resolve => {
+                        const reader = new FileReader();
+                        reader.onload = e => resolve(e.target.result);
+                        reader.readAsDataURL(f);
+                    }));
+                }
+            }
+
+            const editId = document.getElementById('editProductId').value;
+            if (editId) {
+                const idx = storeState.products.findIndex(p => p.id === editId);
+                if (idx > -1) {
+                    const existingImages = storeState.products[idx].images || [];
+                    storeState.products[idx] = {
+                        ...storeState.products[idx],
+                        name,
+                        category,
+                        price,
+                        colors: colors.length ? colors : storeState.products[idx].colors,
+                        images: images.length ? images : existingImages
+                    };
+                }
+                showToast('تم تحديث المنتج بنجاح');
+            } else {
+                if (images.length === 0) {
+                    images = ["https://images.unsplash.com/photo-1599140843913-899479b1836a?auto=format&fit=crop&w=800&q=80"];
+                }
+                storeState.products.unshift({
+                    id: 'fab_' + Date.now(),
+                    name,
+                    category,
+                    price,
+                    colors: colors.length ? colors : FIXED_PALETTE_COLORS,
+                    images,
+                    width: "150 سم",
+                    inStock: true
+                });
+                showToast('تمت إضافة المنتج بنجاح');
+            }
+
+            saveStoreToStorage();
+            renderCategories();
+            renderProducts();
+            renderAdminProductsList();
+            resetAdminForm();
+        }
+
+        function renderAdminProductsList() {
+            const container = document.getElementById('adminProductsList');
+            container.innerHTML = storeState.products.map(p => `
+                <div class="p-3.5 bg-white border border-beige rounded-2xl flex items-center justify-between gap-3">
+                    <img src="${(p.images && p.images[0]) || ''}" class="w-12 h-12 object-cover rounded-xl shrink-0">
+                    <div class="flex-1 text-sm">
+                        <div class="font-bold text-espresso">${escapeHtml(p.name)}</div>
+                        <div class="text-xs text-espressoLight">${escapeHtml(p.category)} • ${Number(p.price).toFixed(2)} د.أ</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="loadProductIntoAdmin('${p.id}')" class="px-3 py-1.5 bg-sand hover:bg-beige border border-beige rounded-xl text-xs font-bold">
+                            تعديل
+                        </button>
+                        <button type="button" onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-xs font-bold">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadProductIntoAdmin(id) {
+            const p = storeState.products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('adminFormTitle').textContent = 'تعديل المنتج';
+            document.getElementById('adminProductName').value = p.name;
+            document.getElementById('adminProductPrice').value = p.price;
+            populateCategorySelect(p.category);
+            loadFixedColorsIntoAdmin(p.colors && p.colors.length ? p.colors : FIXED_PALETTE_COLORS);
+        }
+
+        function deleteAdminProduct(id) {
+            storeState.products = storeState.products.filter(p => p.id !== id);
+            saveStoreToStorage();
+            renderCategories();
+            renderProducts();
+            renderAdminProductsList();
+            showToast('تم حذف المنتج');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            t.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        window.addEventListener('DOMContentLoaded', initStore);
+    </script>
+</body>
+</html>
