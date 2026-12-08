@@ -62,6 +62,7 @@
                 "images": [
                     "https://images.unsplash.com/photo-1599140843913-899479b1836a?auto=format&fit=crop&w=800&q=80"
                 ],
+                "videos": [],
                 "colors": [
                     { "name": "Ruby", "hex": "#E0115F" },
                     { "name": "Navy", "hex": "#000080" }
@@ -174,7 +175,7 @@
         </div>
     </footer>
 
-    <!-- Modal تفاصيل المنتج -->
+    <!-- Modal تفاصيل المنتج (صور + فيديو) -->
     <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/60 backdrop-blur-sm p-3 sm:p-6">
         <div class="bg-cream border border-beige rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
             <button type="button" onclick="closeProductModal()" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-espresso shadow-md flex items-center justify-center transition-all">
@@ -182,7 +183,10 @@
             </button>
             <div class="grid grid-cols-1 md:grid-cols-2">
                 <div class="p-4 bg-sand flex flex-col justify-center items-center gap-4">
-                    <img id="modalMainImage" src="" alt="صورة القماش" class="w-full h-80 object-cover rounded-2xl shadow-md">
+                    <div id="modalMediaStage" class="w-full h-80 rounded-2xl shadow-md overflow-hidden bg-espresso/5 flex items-center justify-center">
+                        <img id="modalMainImage" src="" alt="صورة القماش" class="w-full h-full object-cover">
+                        <video id="modalMainVideo" src="" controls playsinline class="hidden w-full h-full object-cover bg-black"></video>
+                    </div>
                     <div id="modalThumbnails" class="flex gap-2 overflow-x-auto w-full pb-2"></div>
                 </div>
                 <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
@@ -289,6 +293,25 @@
             </div>
 
             <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- إعدادات الرقم ورمز القفل -->
+                <div class="bg-sand/80 p-4 rounded-2xl border border-beige space-y-3">
+                    <h4 class="font-bold text-sm text-espresso">إعدادات المتجر وقفل الشاشة</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs font-bold text-espresso mb-1">رقم الهاتف / واتساب:</label>
+                            <input type="text" id="adminWhatsappInput" placeholder="962790000000" class="w-full p-2.5 rounded-xl border border-beige bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-espresso mb-1">رمز قفل الشاشة (PIN):</label>
+                            <input type="text" id="adminPinInput" placeholder="1234" class="w-full p-2.5 rounded-xl border border-beige bg-white text-sm">
+                        </div>
+                        <button type="button" onclick="saveStoreSettings()" class="py-2.5 px-4 rounded-xl bg-espresso hover:bg-goldDark text-cream text-xs font-bold transition-colors">
+                            حفظ الرقم والرمز
+                        </button>
+                    </div>
+                </div>
+
+                <!-- إضافة / تعديل منتج -->
                 <div class="bg-white p-5 rounded-2xl border border-beige space-y-4">
                     <div class="flex items-center justify-between">
                         <h4 id="adminFormTitle" class="font-bold text-espresso">إضافة قماش جديد</h4>
@@ -304,7 +327,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-espresso mb-1">اختر القسم بسهولة:</label>
+                            <label class="block text-xs font-bold text-espresso mb-1">قسم القماش:</label>
                             <select id="adminCategorySelect" onchange="handleCategorySelectChange()" class="w-full p-3 rounded-xl border border-beige bg-cream text-sm"></select>
                         </div>
                         <div id="customCategoryWrapper" class="hidden">
@@ -318,9 +341,16 @@
                         <input type="number" id="adminProductPrice" step="0.1" min="0" placeholder="7.5" class="w-full p-3 rounded-xl border border-beige text-sm">
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-espresso mb-1">صور المنتج (يمكنك رفع أكثر من صورة):</label>
-                        <input type="file" id="adminProductImagesInput" multiple accept="image/*" class="w-full text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-espresso mb-1">صور المنتج (أكثر من صورة):</label>
+                            <input type="file" id="adminProductImagesInput" multiple accept="image/*" class="w-full text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-espresso mb-1">فيديو المنتج (ملف فيديو أو رابط):</label>
+                            <input type="file" id="adminProductVideosInput" multiple accept="video/*" class="w-full text-xs mb-1.5">
+                            <input type="text" id="adminProductVideoUrlInput" placeholder="رابط فيديو مباشر (اختياري)" class="w-full p-2 rounded-xl border border-beige text-xs">
+                        </div>
                     </div>
 
                     <!-- جدول باليت الألوان التفاعلي + كتابة الاسم + زر إضافة -->
@@ -368,7 +398,6 @@
     </div>
 
     <script>
-        // جدول باليت الألوان (9 أعمدة × 20 صفاً مستوحاة من الصورة)
         const PALETTE_COLUMNS = ["YELLOW", "ORANGE", "RED", "PINK", "VIOLET", "BLUE", "GREEN", "BROWN", "GRAY"];
         const PALETTE_GRID = [
             ["#FFFF00", "#FC6600", "#D00000", "#FC0FC0", "#8F00FF", "#0018A8", "#008000", "#964B00", "#808080"],
@@ -393,9 +422,9 @@
             ["#C9A227", "#D35400", "#6E0B14", "#F778A1", "#4A235A", "#0B1D3A", "#1E5631", "#80461B", "#36454F"]
         ];
 
-        const STORAGE_KEY_STORE = 'bayazid_store_v6';
-        const STORAGE_KEY_CART = 'bayazid_cart_v6';
-        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v6';
+        const STORAGE_KEY_STORE = 'bayazid_store_v7';
+        const STORAGE_KEY_CART = 'bayazid_cart_v7';
+        const STORAGE_KEY_CUSTOMER = 'bayazid_customer_v7';
 
         let storeState = {
             whatsappNumber: "962790000000",
@@ -465,6 +494,25 @@
             renderCategories();
             renderProducts();
             updateCartUI();
+        }
+
+        function saveStoreSettings() {
+            const wa = document.getElementById('adminWhatsappInput').value.trim().replace(/[^\d]/g, '');
+            const pin = document.getElementById('adminPinInput').value.trim();
+
+            if (!wa) {
+                showToast('أدخل رقم هاتف / واتساب صحيح');
+                return;
+            }
+            if (!pin) {
+                showToast('أدخل رمز قفل الشاشة');
+                return;
+            }
+
+            storeState.whatsappNumber = wa;
+            storeState.adminPin = pin;
+            saveStoreToStorage();
+            showToast('تم حفظ رقم الهاتف ورمز القفل');
         }
 
         function renderInteractiveColorTable() {
@@ -587,31 +635,53 @@
             }
             empty.classList.add('hidden');
 
-            grid.innerHTML = filtered.map(p => `
-                <div class="group bg-white rounded-3xl border border-beige overflow-hidden shadow-2xs flex flex-col justify-between">
-                    <div onclick="openProductModal('${p.id}')" class="cursor-pointer relative aspect-[4/5] bg-sand overflow-hidden">
-                        <img src="${(p.images && p.images[0]) || ''}" alt="${escapeAttr(p.name)}" class="fabric-zoom w-full h-full object-cover">
-                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cream/95 text-espresso text-xs font-bold">${escapeHtml(p.category)}</span>
-                    </div>
-                    <div class="p-4">
-                        <h4 onclick="openProductModal('${p.id}')" class="font-bold text-espresso text-base cursor-pointer hover:text-goldDark">${escapeHtml(p.name)}</h4>
-                        <div class="flex items-baseline gap-1.5 mt-2">
-                            <span class="text-lg font-extrabold text-goldDark">${Number(p.price).toFixed(2)}</span>
-                            <span class="text-xs text-espressoLight">د.أ / متر</span>
+            grid.innerHTML = filtered.map(p => {
+                const hasVideo = Array.isArray(p.videos) && p.videos.length > 0;
+                return `
+                    <div class="group bg-white rounded-3xl border border-beige overflow-hidden shadow-2xs flex flex-col justify-between">
+                        <div onclick="openProductModal('${p.id}')" class="cursor-pointer relative aspect-[4/5] bg-sand overflow-hidden">
+                            <img src="${(p.images && p.images[0]) || ''}" alt="${escapeAttr(p.name)}" class="fabric-zoom w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-cream/95 text-espresso text-xs font-bold">${escapeHtml(p.category)}</span>
+                            ${hasVideo ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso/85 text-cream text-[11px] font-bold"><i class="fa-solid fa-video text-gold ml-1"></i>فيديو</span>` : ''}
                         </div>
-                        <div class="flex items-center gap-2 mt-3 flex-wrap">
-                            ${(p.colors || []).map(c => `
-                                <span class="w-5 h-5 rounded-full border border-beige shadow-2xs" style="background-color: ${escapeAttr(c.hex)};" title="${escapeAttr(c.name)}"></span>
-                            `).join('')}
+                        <div class="p-4">
+                            <h4 onclick="openProductModal('${p.id}')" class="font-bold text-espresso text-base cursor-pointer hover:text-goldDark">${escapeHtml(p.name)}</h4>
+                            <div class="flex items-baseline gap-1.5 mt-2">
+                                <span class="text-lg font-extrabold text-goldDark">${Number(p.price).toFixed(2)}</span>
+                                <span class="text-xs text-espressoLight">د.أ / متر</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-3 flex-wrap">
+                                ${(p.colors || []).map(c => `
+                                    <span class="w-5 h-5 rounded-full border border-beige shadow-2xs" style="background-color: ${escapeAttr(c.hex)};" title="${escapeAttr(c.name)}"></span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button type="button" onclick="openProductModal('${p.id}')" class="w-full py-2 bg-sand hover:bg-beige text-espresso text-xs font-bold rounded-xl border border-beige transition-colors">
+                                عرض التفاصيل
+                            </button>
                         </div>
                     </div>
-                    <div class="p-4 pt-0">
-                        <button type="button" onclick="openProductModal('${p.id}')" class="w-full py-2 bg-sand hover:bg-beige text-espresso text-xs font-bold rounded-xl border border-beige transition-colors">
-                            عرض التفاصيل
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+        }
+
+        function switchModalMediaToImage(src) {
+            const imgEl = document.getElementById('modalMainImage');
+            const vidEl = document.getElementById('modalMainVideo');
+            vidEl.pause();
+            vidEl.classList.add('hidden');
+            imgEl.src = src;
+            imgEl.classList.remove('hidden');
+        }
+
+        function switchModalMediaToVideo(src) {
+            const imgEl = document.getElementById('modalMainImage');
+            const vidEl = document.getElementById('modalMainVideo');
+            imgEl.classList.add('hidden');
+            vidEl.src = src;
+            vidEl.classList.remove('hidden');
+            vidEl.play().catch(() => {});
         }
 
         function openProductModal(id) {
@@ -620,7 +690,17 @@
             currentModalProduct = p;
             selectedColorIndex = 0;
 
-            document.getElementById('modalMainImage').src = (p.images && p.images[0]) || '';
+            const imgs = p.images || [];
+            const vids = p.videos || [];
+
+            if (imgs.length > 0) {
+                switchModalMediaToImage(imgs[0]);
+            } else if (vids.length > 0) {
+                switchModalMediaToVideo(vids[0]);
+            } else {
+                switchModalMediaToImage('');
+            }
+
             document.getElementById('modalCategoryBadge').textContent = p.category || '';
             document.getElementById('modalTitle').textContent = p.name;
             document.getElementById('modalPricePerMeter').textContent = Number(p.price).toFixed(2);
@@ -628,9 +708,17 @@
             document.getElementById('modalMetersInput').value = 1;
 
             const thumbs = document.getElementById('modalThumbnails');
-            thumbs.innerHTML = (p.images || []).map(img => `
-                <img src="${img}" onclick="document.getElementById('modalMainImage').src='${img}'" class="w-16 h-16 object-cover rounded-xl cursor-pointer border hover:border-gold">
+            const imgThumbs = imgs.map(img => `
+                <img src="${img}" onclick="switchModalMediaToImage('${escapeAttr(img)}')" class="w-16 h-16 object-cover rounded-xl cursor-pointer border hover:border-gold shrink-0">
             `).join('');
+            const vidThumbs = vids.map((vid, idx) => `
+                <button type="button" onclick="switchModalMediaToVideo('${escapeAttr(vid)}')"
+                    class="w-16 h-16 rounded-xl bg-espresso text-cream flex flex-col items-center justify-center text-[10px] font-bold border hover:border-gold shrink-0">
+                    <i class="fa-solid fa-play text-gold text-sm mb-0.5"></i>
+                    <span>فيديو ${idx + 1}</span>
+                </button>
+            `).join('');
+            thumbs.innerHTML = imgThumbs + vidThumbs;
 
             renderModalColors();
             updateModalTotal();
@@ -641,6 +729,8 @@
         }
 
         function closeProductModal() {
+            const vidEl = document.getElementById('modalMainVideo');
+            if (vidEl) vidEl.pause();
             const modal = document.getElementById('productModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -816,6 +906,8 @@
         }
 
         function showDashboard() {
+            document.getElementById('adminWhatsappInput').value = storeState.whatsappNumber || '';
+            document.getElementById('adminPinInput').value = storeState.adminPin || '1234';
             populateCategorySelect();
             renderInteractiveColorTable();
             renderAdminProductsList();
@@ -877,10 +969,20 @@
             document.getElementById('adminProductPrice').value = '';
             document.getElementById('adminCustomCategoryInput').value = '';
             document.getElementById('adminProductImagesInput').value = '';
+            document.getElementById('adminProductVideosInput').value = '';
+            document.getElementById('adminProductVideoUrlInput').value = '';
             document.getElementById('pickedColorNameInput').value = '';
             document.getElementById('adminColorsContainer').innerHTML = '';
             customColorsList = [];
             populateCategorySelect();
+        }
+
+        function readFileAsDataUrl(file) {
+            return new Promise(resolve => {
+                const reader = new FileReader();
+                reader.onload = e => resolve(e.target.result);
+                reader.readAsDataURL(file);
+            });
         }
 
         async function saveAdminProduct() {
@@ -890,7 +992,9 @@
                 ? document.getElementById('adminCustomCategoryInput').value.trim()
                 : selectVal.trim();
             const price = parseFloat(document.getElementById('adminProductPrice').value);
-            const files = document.getElementById('adminProductImagesInput').files;
+            const imageFiles = document.getElementById('adminProductImagesInput').files;
+            const videoFiles = document.getElementById('adminProductVideosInput').files;
+            const videoUrl = document.getElementById('adminProductVideoUrlInput').value.trim();
 
             if (!name || !category || isNaN(price) || price <= 0) {
                 showToast('يرجى إدخال اسم القماش والقسم وسعر صحيح');
@@ -913,14 +1017,20 @@
                 .filter(Boolean);
 
             let images = [];
-            if (files && files.length > 0) {
-                for (const f of files) {
-                    images.push(await new Promise(resolve => {
-                        const reader = new FileReader();
-                        reader.onload = e => resolve(e.target.result);
-                        reader.readAsDataURL(f);
-                    }));
+            if (imageFiles && imageFiles.length > 0) {
+                for (const f of imageFiles) {
+                    images.push(await readFileAsDataUrl(f));
                 }
+            }
+
+            let videos = [];
+            if (videoFiles && videoFiles.length > 0) {
+                for (const vf of videoFiles) {
+                    videos.push(await readFileAsDataUrl(vf));
+                }
+            }
+            if (videoUrl) {
+                videos.push(videoUrl);
             }
 
             const editId = document.getElementById('editProductId').value;
@@ -928,13 +1038,15 @@
                 const idx = storeState.products.findIndex(p => p.id === editId);
                 if (idx > -1) {
                     const existingImages = storeState.products[idx].images || [];
+                    const existingVideos = storeState.products[idx].videos || [];
                     storeState.products[idx] = {
                         ...storeState.products[idx],
                         name,
                         category,
                         price,
                         colors: colors.length ? colors : storeState.products[idx].colors,
-                        images: images.length ? images : existingImages
+                        images: images.length ? images : existingImages,
+                        videos: videos.length ? videos : existingVideos
                     };
                 }
                 showToast('تم تحديث المنتج بنجاح');
@@ -949,6 +1061,7 @@
                     price,
                     colors: colors.length ? colors : [{ name: 'أساسي', hex: '#B8965A' }],
                     images,
+                    videos,
                     width: "150 سم",
                     inStock: true
                 });
@@ -969,7 +1082,7 @@
                     <img src="${(p.images && p.images[0]) || ''}" class="w-12 h-12 object-cover rounded-xl shrink-0">
                     <div class="flex-1 text-sm">
                         <div class="font-bold text-espresso">${escapeHtml(p.name)}</div>
-                        <div class="text-xs text-espressoLight">${escapeHtml(p.category)} • ${Number(p.price).toFixed(2)} د.أ</div>
+                        <div class="text-xs text-espressoLight">${escapeHtml(p.category)} • ${Number(p.price).toFixed(2)} د.أ${(p.videos && p.videos.length) ? ' • فيديو' : ''}</div>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="loadProductIntoAdmin('${p.id}')" class="px-3 py-1.5 bg-sand hover:bg-beige border border-beige rounded-xl text-xs font-bold">
@@ -990,6 +1103,7 @@
             document.getElementById('adminFormTitle').textContent = 'تعديل المنتج';
             document.getElementById('adminProductName').value = p.name;
             document.getElementById('adminProductPrice').value = p.price;
+            document.getElementById('adminProductVideoUrlInput').value = (p.videos && p.videos[0] && p.videos[0].startsWith('http')) ? p.videos[0] : '';
             populateCategorySelect(p.category);
 
             document.getElementById('adminColorsContainer').innerHTML = '';
